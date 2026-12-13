@@ -20,6 +20,7 @@ experiments/
   plot_local.py                       按需生成实测图
 examples/duckdb/                      SQL 示例
 tests/                                功能与正确性测试
+results/                              实验结果
 ```
 
 ## 数据
