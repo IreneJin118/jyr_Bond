@@ -1,0 +1,109 @@
+{
+  "model": "Qwen3-4B",
+  "checkpoint_path": "/home/jyr/111_project/jyr_Bond_reproduction/models/Qwen3-4B-1cfa9a7208912126459214e8b04321603b3df60c",
+  "model_config_sha256": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+  "checkpoint_files": {
+    "model-00001-of-00003.safetensors": {
+      "bytes": 3957900840,
+      "sha256": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223"
+    },
+    "model-00002-of-00003.safetensors": {
+      "bytes": 3987450520,
+      "sha256": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5"
+    },
+    "model-00003-of-00003.safetensors": {
+      "bytes": 99630640,
+      "sha256": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1"
+    }
+  },
+  "source_sha256": {
+    "jyr_bond/__init__.py": "f751627be4eefee75ff5c3690cd7e3ee55d7346da7dbbef67b072d269e740ef7",
+    "jyr_bond/__main__.py": "ae1d3688224148d38d70f9ff66d8c25ce949047af1aee0cb70f97d2f6d2dd6d5",
+    "jyr_bond/_nanovllm/attention.py": "2d4ca900c9030d32a65489e963bf2f61101ebe685dabf2d0554f9d06425ee029",
+    "jyr_bond/_nanovllm/loader.py": "3a2105b9cc095fd1aad3cbc89cf7b3a1c47e3d94fd194633c78d37b841a6e16b",
+    "jyr_bond/_nanovllm/qwen3.py": "29cb1ea9d8c4b8ffb586a12495ae8db1a2af3a0d685f69fc28517725eb2fa959",
+    "jyr_bond/cuda_backend.py": "ab6b4bbf7a880a2c0b887d268cd4f5573f4c405bc7133dcff75e42c9b1a802eb",
+    "jyr_bond/database.py": "9a6bd72b57bf53e12d831d918587e9977f8c46a342311012d14bbb06f4f59d8d",
+    "jyr_bond/movies.py": "7b39459e448a9e4f446afd1d9cd288888f7b289b338991fa06bce7f72db32885",
+    "jyr_bond/organizer.py": "ca293ac2963ab80c7db2d976c4bd9750dfd9a4cb81d6f5df0f911eb74940d0ea",
+    "jyr_bond/planner.py": "3d43b8caaef7200d709cfc60bce90b6ded88df373497e151e3a9837bc260a9e0",
+    "jyr_bond/processor.py": "5112a3712e4a5135c55bdce2444f8177e430ebce5c8e1e3198a1ef88a2906c07",
+    "jyr_bond/query.py": "72dce94255080f934b9b08937d4627a214973a34985302ae5f71359a6cad5d2f",
+    "jyr_bond/scheduler.py": "18c15552c8f7fdb4b3e77517950d265cc59b2461d35b9a6bae3a99ed53a5eea9"
+  },
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "device": "NVIDIA GeForce RTX 4090",
+  "gpu_memory_bytes": 25252724736,
+  "gpu_count_used": 1,
+  "cpu": "QEMU Virtual CPU version 2.5+",
+  "os": "Linux-6.8.0-142-generic-x86_64-with-glibc2.39",
+  "python": "3.12.7",
+  "torch": "2.7.1+cu128",
+  "transformers": "4.52.3",
+  "flash_attention": "2.8.0.post2",
+  "duckdb": "1.4.4",
+  "cuda": "12.8",
+  "nvidia_driver": "NVRM version: NVIDIA UNIX Open Kernel Module for x86_64  595.91.07  Release Build  (dvs-builder@U22-I3-B08-02-2)  Wed Jul 29 03:01:16 UTC 2026",
+  "page_size": 256,
+  "page_limit": 172,
+  "duckdb_threads": 2,
+  "tokenizers_parallelism": false,
+  "data": "/home/jyr/111_project/jyr_Bond/experiments/data/movies_4096.csv",
+  "data_sha256": "68b394ffcbbbbdd021c12f9681d3fa9f7ad0a53c22f6afa881fb38eef9e6d20f",
+  "config": {
+    "model": "/home/jyr/111_project/jyr_Bond_reproduction/models/Qwen3-4B-1cfa9a7208912126459214e8b04321603b3df60c",
+    "model_name": "Qwen3-4B",
+    "data": "/home/jyr/111_project/jyr_Bond/experiments/data/movies_4096.csv",
+    "output": "/home/jyr/111_project/jyr_Bond_reproduction/run-1bzhu9f5/results",
+    "sizes": [
+      1024,
+      4096
+    ],
+    "repeats": 3,
+    "partition_size": 256,
+    "chunk_capacity": 4096,
+    "max_new_tokens": 6,
+    "warmup_rows": 64,
+    "seed": 2026,
+    "cases": [
+      "A_baseline",
+      "B_ptree",
+      "C_processor",
+      "D_combined",
+      "E_overlap",
+      "F_columns"
+    ]
+  },
+  "cases": {
+    "A_baseline": {
+      "layout": "native",
+      "reuse": false,
+      "overlap": false
+    },
+    "B_ptree": {
+      "layout": "ptree",
+      "reuse": false,
+      "overlap": false
+    },
+    "C_processor": {
+      "layout": "native",
+      "reuse": true,
+      "overlap": false
+    },
+    "D_combined": {
+      "layout": "ptree",
+      "reuse": true,
+      "overlap": false
+    },
+    "E_overlap": {
+      "layout": "ptree",
+      "reuse": true,
+      "overlap": true
+    },
+    "F_columns": {
+      "layout": "columns",
+      "reuse": true,
+      "overlap": false
+    }
+  }
+}
